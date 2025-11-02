@@ -74,16 +74,19 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
+import os
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'carsdb',
-        'USER': 'carsadmin',
-        'PASSWORD': 'carspass',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DATABASE_NAME', 'carsdb'),
+        'USER': os.environ.get('DATABASE_USER', 'carsadmin'),
+        'PASSWORD': os.environ.get('DATABASE_PASSWORD', 'carspass'),
+        'HOST': os.environ.get('DATABASE_HOST', 'localhost'),
+        'PORT': os.environ.get('DATABASE_PORT', 5432),
     }
 }
+
 
 
 # Password validation
